@@ -1,0 +1,21 @@
+# Local secrets and personal data — never commit
+data/local/
+src/data/extension_import.json
+src/data/secrets.json
+.env
+*.env
+**/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+branch_structure.json
+temp_auto_push.bat
+temp_interactive_push.bat
+.gitignore

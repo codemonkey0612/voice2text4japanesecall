@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice2Text Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Voice2Text Settings</h1>
+
+    <section>
+      <h2>Meeting mode</h2>
+      <label for="meetingLocale">Meeting language</label>
+      <select id="meetingLocale">
+        <option value="en-US">English meeting</option>
+        <option value="ja-JP">Japanese meeting (with romaji)</option>
+      </select>
+      <p class="desc small">
+        Japanese mode answers in Japanese with Hepburn romaji for non-Japanese participants.
+        On Google Meet, also enable captions in Japanese (CC button).
+      </p>
+      <label class="checkbox-label">
+        <input type="checkbox" id="autoAnswer" disabled />
+        Manual Answer only — click <strong>Answer</strong> in the side panel (auto-answer disabled)
+      </label>
+    </section>
+
+    <section>
+      <h2>Language</h2>
+      <label for="language">Speech recognition language</label>
+      <select id="language">
+        <option value="en-US">English (US)</option>
+        <option value="en-GB">English (UK)</option>
+        <option value="es-ES">Spanish</option>
+        <option value="fr-FR">French</option>
+        <option value="de-DE">German</option>
+        <option value="it-IT">Italian</option>
+        <option value="pt-BR">Portuguese (Brazil)</option>
+        <option value="ja-JP">Japanese</option>
+        <option value="ko-KR">Korean</option>
+        <option value="zh-CN">Chinese (Simplified)</option>
+      </select>
+    </section>
+
+    <section>
+      <h2>Display</h2>
+      <label class="checkbox-label">
+        <input type="checkbox" id="showInterim" checked />
+        Show interim (in-progress) results for your voice
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="showRomaji" checked />
+        Show romaji under Japanese answers
+      </label>
+    </section>
+
+    <section>
+      <h2>Meeting brief</h2>
+      <p class="desc">
+        Background information used when you click <strong>Answer</strong> in the side panel.
+        You can also edit it directly in the side panel before each meeting.
+      </p>
+      <button type="button" id="importSetup" class="btn btn-secondary" style="margin-bottom:12px">
+        Re-import bundled profile setup (optional)
+      </button>
+      <p class="desc small">If a setup bundle is packaged with the extension, it imports automatically on load. Use this button to force a refresh.</p>
+      <span id="import-setup-msg" class="saved-msg" hidden>Imported!</span>
+      <label for="meetingBriefTitle">Meeting subject</label>
+      <input type="text" id="meetingBriefTitle" placeholder="e.g. Sales call with Acme Corp" />
+
+      <label for="meetingBriefContent">Brief content</label>
+      <textarea id="meetingBriefContent" rows="10" placeholder="Your role, product details, pricing, talking points, FAQ answers…"></textarea>
+
+      <button type="button" id="saveBrief" class="btn btn-primary" style="margin-top:12px">Save brief</button>
+      <span id="brief-saved-msg" class="saved-msg" hidden>Saved!</span>
+    </section>
+
+    <section>
+      <h2>AI Answer</h2>
+      <p class="desc">
+        Generate suggested answers to questions from other meeting participants.
+        Enter your own API key for the provider you choose — keys are stored only on this
+        device (<code>chrome.storage.local</code>) and are never synced.
+      </p>
+
+      <label for="aiProvider">AI provider</label>
+      <select id="aiProvider">
+        <option value="anthropic">Anthropic Claude</option>
+        <option value="openai">OpenAI</option>
+        <option value="gemini">Google Gemini</option>
+        <option value="ollama">Ollama (local)</option>
+      </select>
+
+      <div id="anthropic-settings" class="provider-settings" hidden>
+        <label for="anthropicApiKey">Anthropic API key</label>
+        <input type="password" id="anthropicApiKey" placeholder="sk-ant-..." autocomplete="off" />
+        <p class="desc small">Get a key at <code>console.anthropic.com</code>. Uses the Claude Opus 4.8 model.</p>
+      </div>
+
+      <div id="openai-settings" class="provider-settings" hidden>
+        <label for="openaiApiKey">OpenAI API key</label>
+        <input type="password" id="openaiApiKey" placeholder="sk-..." autocomplete="off" />
+      </div>
+
+      <div id="gemini-settings" class="provider-settings" hidden>
+        <label for="geminiApiKey">Gemini API key</label>
+        <input type="password" id="geminiApiKey" placeholder="AIza..." autocomplete="off" />
+        <p class="desc small">Get a free key at <code>aistudio.google.com/apikey</code>.</p>
+      </div>
+
+      <div id="ollama-settings" class="provider-settings" hidden>
+        <label for="ollamaUrl">Ollama server URL</label>
+        <input type="text" id="ollamaUrl" placeholder="http://localhost:11434" autocomplete="off" />
+
+        <label for="ollamaModelSelect">Model</label>
+        <div class="model-row">
+          <select id="ollamaModelSelect"></select>
+          <button type="button" id="ollama-refresh" class="btn btn-secondary">Refresh</button>
+        </div>
+        <input type="text" id="ollamaModelCustom" placeholder="e.g. my-model:latest" hidden />
+
+        <p class="desc small" id="ollama-refresh-status">
+          Run <code>ollama serve</code>, then click Refresh to list installed models.<br />
+          If Answer returns <strong>403</strong>, restart Ollama with:
+          <code>set OLLAMA_ORIGINS=* &amp;&amp; ollama serve</code> (Windows) or
+          <code>OLLAMA_ORIGINS="*" ollama serve</code> (Mac/Linux).
+        </p>
+      </div>
+
+      <label for="yourSpeakerName">Your name in transcript</label>
+      <input type="text" id="yourSpeakerName" placeholder="Your name as it appears in the meeting" autocomplete="off" />
+      <p class="desc small">Used to label your own speech and to personalize AI answers. Match the name shown for you in Meet/Zoom.</p>
+    </section>
+
+    <section>
+      <h2>Others' voice (tab audio)</h2>
+      <p class="desc">
+        For transcribing other participants from meeting audio (especially on Zoom),
+        enter a Google Cloud Speech-to-Text key. On Google Meet,
+        enabling built-in captions (CC button) works without an API key.
+      </p>
+
+      <label for="sttProvider">Transcription provider for tab audio</label>
+      <select id="sttProvider">
+        <option value="google">Google Cloud Speech-to-Text</option>
+      </select>
+      <label for="googleSttKey">Google Cloud STT API key (optional)</label>
+      <input type="password" id="googleSttKey" placeholder="AIza..." autocomplete="off" />
+    </section>
+
+    <div class="actions">
+      <button id="save" class="btn btn-primary">Save</button>
+      <span id="saved-msg" class="saved-msg" hidden>Saved!</span>
+    </div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

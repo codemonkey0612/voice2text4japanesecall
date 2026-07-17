@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice2Text</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="sp-header">
+    <div class="sp-header-top">
+      <img src="../../icons/icon48.png" alt="" width="24" height="24" />
+      <h1>Voice2Text</h1>
+      <span class="sp-status" id="sp-status">Idle</span>
+    </div>
+    <p class="sp-subtitle" id="sp-meeting-info">No meeting detected</p>
+  </header>
+
+  <main class="sp-main">
+    <section class="sp-brief" id="sp-brief-section">
+      <div class="sp-brief-header">
+        <span class="sp-brief-title-label">Meeting brief</span>
+        <span class="sp-brief-status" id="sp-brief-status">Not saved</span>
+        <button type="button" class="sp-brief-toggle" id="sp-brief-toggle" title="Collapse">▾</button>
+      </div>
+      <div class="sp-brief-body" id="sp-brief-body">
+        <input
+          type="text"
+          id="sp-brief-title"
+          class="sp-brief-input"
+          placeholder="Meeting subject (e.g. Product demo with Acme Corp)"
+          maxlength="200"
+        />
+        <textarea
+          id="sp-brief-content"
+          class="sp-brief-textarea"
+          placeholder="Enter your background, career summary, and the company job/careers page URL (https://...) for tailored interview answers. Save before the meeting."
+          rows="6"
+        ></textarea>
+        <button type="button" class="sp-btn sp-btn-save-brief" id="sp-brief-save">Save brief</button>
+      </div>
+    </section>
+
+    <div class="sp-answer-wrap" id="sp-answer-wrap" hidden>
+      <div class="sp-answer-header">
+        <span class="sp-answer-label">Read aloud (romaji)</span>
+        <div class="sp-answer-controls">
+          <label class="sp-font-size" title="Answer text size">
+            <span>A</span>
+            <input type="range" id="sp-answer-font-size" min="14" max="32" value="20" />
+            <span class="sp-font-size-lg">A</span>
+          </label>
+          <button class="sp-btn-copy" id="sp-copy-answer" title="Copy answer">Copy</button>
+        </div>
+      </div>
+      <div class="sp-answer-question-block">
+        <p class="sp-answer-question" id="sp-answer-question"></p>
+        <p class="sp-answer-question-en" id="sp-answer-question-en" hidden></p>
+      </div>
+      <div class="sp-answer-body">
+        <p class="sp-answer-text" id="sp-answer-text"></p>
+        <p class="sp-answer-ja" id="sp-answer-ja" hidden></p>
+        <p class="sp-answer-en" id="sp-answer-en" hidden></p>
+        <p class="sp-answer-romaji" id="sp-answer-romaji" hidden></p>
+      </div>
+    </div>
+    <div class="sp-transcript-wrap">
+      <div class="sp-transcript-label">Live transcript</div>
+      <div class="sp-transcript" id="sp-transcript"></div>
+      <div class="sp-empty" id="sp-empty">
+        <div class="sp-empty-inner">
+          <p class="sp-empty-title">Ready when you are</p>
+          <ol class="sp-empty-steps">
+            <li><span>Save your <strong>meeting brief</strong> above (background, role, links)</span></li>
+            <li><span>Join Meet or Zoom and turn on <strong>captions (CC)</strong></span></li>
+            <li><span>Click <strong>Start Meeting</strong> — then press <strong>Answer</strong> when the client asks something</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sp-footer">
+    <div class="sp-controls">
+      <button class="sp-btn sp-btn-answer" id="sp-answer">Answer</button>
+      <button class="sp-btn sp-btn-primary" id="sp-start">Start Meeting</button>
+      <button class="sp-btn sp-btn-danger" id="sp-stop" disabled>Stop</button>
+      <button class="sp-btn" id="sp-clear">Clear</button>
+      <button class="sp-btn sp-btn-icon" id="sp-settings" title="Settings">⚙</button>
+    </div>
+    <p class="sp-hint" id="sp-hint"></p>
+  </footer>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
